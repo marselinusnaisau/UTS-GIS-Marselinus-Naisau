@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web GIS Fullscreen</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <button id="toggleSidebar" class="btn-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar" id="sidebarPanel">
+      <div class="sidebar-header">
+        <h2>📍 Peta Lokasi</h2>
+        <button id="closeSidebar" class="btn-close"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Cari lokasi..." />
+          <button id="btnSearch"><i class="fas fa-search"></i></button>
+        </div>
+
+        <button id="btnGPS" class="btn-gps"><i class="fas fa-crosshairs"></i> Lokasi Saya</button>
+
+        <hr />
+
+        <h3>Tambah Lokasi Baru</h3>
+        <p class="info-text">Klik peta atau cari lokasi untuk mengisi koordinat.</p>
+
+        <form id="addForm">
+          <div class="form-group">
+            <label>Nama Tempat</label>
+            <input type="text" id="addName" required />
+          </div>
+
+          <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea id="addDesc" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="addCategory">
+              <option value="umum">Umum</option>
+              <option value="wisata">Wisata</option>
+              <option value="kantor">Kantor</option>
+            </select>
+          </div>
+
+          <input type="hidden" id="addLat" />
+          <input type="hidden" id="addLng" />
+
+          <button type="submit" class="btn-save">💾 Simpan Lokasi</button>
+        </form>
+
+        <hr />
+        <div class="footer-note">
+          <small>Total Lokasi Tersimpan: <span id="totalLocations">0</span></small>
+        </div>
+      </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn-modal">&times;</span>
+        <h3>Edit Data</h3>
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <label>Nama:</label><input type="text" id="editName" required /> <label>Deskripsi:</label><input type="text" id="editDesc" />
+          <label>Kategori:</label>
+          <select id="editCategory">
+            <option value="umum">Umum</option>
+            <option value="wisata">Wisata</option>
+            <option value="kantor">Kantor</option>
+          </select>
+          <button type="submit" class="btn-update">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

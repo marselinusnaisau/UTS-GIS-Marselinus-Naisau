@@ -1,0 +1,92 @@
+/* Reset Dasar */
+body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; }
+
+/* PETA FULL SCREEN */
+#map {
+    height: 100vh;
+    width: 100vw;
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 1; /* Paling bawah */
+}
+
+/* TOMBOL BUKA SIDEBAR */
+.btn-toggle {
+    position: absolute;
+    top: 20px; left: 20px;
+    z-index: 1000; /* Di atas peta */
+    background: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* SIDEBAR CONTAINER */
+.sidebar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 350px; /* Lebar Sidebar */
+    height: 100%;
+    background: white;
+    z-index: 1001; /* Di atas tombol toggle */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease-in-out; /* Animasi geser */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Kelas untuk menyembunyikan sidebar */
+.sidebar.closed {
+    transform: translateX(-100%); /* Geser ke kiri sampai hilang */
+}
+
+/* Header Sidebar */
+.sidebar-header {
+    padding: 15px 20px;
+    background: #007bff;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sidebar-header h2 { margin: 0; font-size: 18px; }
+
+.btn-close {
+    background: none; border: none; color: white; font-size: 20px; cursor: pointer;
+}
+
+/* Isi Sidebar (Bisa di-scroll) */
+.sidebar-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Form Styling */
+.search-box { display: flex; gap: 5px; margin-bottom: 10px; }
+.search-box input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;}
+.search-box button { padding: 8px 15px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+
+.btn-gps { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-save { width: 100%; background: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+.btn-save:hover { background: #0056b3; }
+
+.info-text { font-size: 12px; color: #666; margin-bottom: 15px; font-style: italic; background: #f9f9f9; padding: 8px; border-left: 3px solid #ccc; }
+
+/* Responsif untuk HP */
+@media (max-width: 500px) {
+    .sidebar { width: 100%; max-width: 100%; } /* Sidebar menutupi full layar di HP */
+}
+
+/* Modal Styling (Sama) */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+.modal-content { background: white; margin: 20% auto; padding: 20px; width: 85%; max-width: 300px; border-radius: 8px; position: relative; }
+.close-btn-modal { position: absolute; right: 15px; top: 10px; cursor: pointer; font-size: 20px; }
+.btn-update { width: 100%; background: orange; border: none; padding: 10px; cursor: pointer; color: white; border-radius: 4px; margin-top: 10px; }
